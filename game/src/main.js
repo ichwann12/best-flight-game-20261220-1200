@@ -127,8 +127,7 @@ function frame(stamp) {
   audio.update(flight, dt, state === 'flying' && !shot);
 
   renderer.drawScene(flight, sceneClock);
-  if (state !== 'menu') drawBiplane(ctx, flight, sceneClock, VIEW_W, VIEW_H);
-  else drawBiplane(ctx, flight, sceneClock, VIEW_W, VIEW_H);
+  drawBiplane(ctx, flight, sceneClock, VIEW_W, VIEW_H);
   drawHud(ctx, flight, sceneClock, renderer, VIEW_W, VIEW_H);
   if (state === 'menu') drawTitle(ctx, sceneClock, VIEW_W, VIEW_H);
   else if (state === 'paused') drawPaused(ctx, VIEW_W, VIEW_H);

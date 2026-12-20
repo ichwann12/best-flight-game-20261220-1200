@@ -24,7 +24,7 @@ export function newFlight(rings) {
     time: 0, timeLeft: 360,
     crashed: 0, landed: false, landingGrade: '',
     message: '', messageTimer: 0,
-    stall: false, propAngle: 0,
+    stall: false, propAngle: 0, windDrift: 0,
     rings,
   };
 }
@@ -69,10 +69,16 @@ export function stepFlight(f, input, dt, events) {
   const turn = Math.tan(clamp(f.bank, -1.15, 1.15)) * PLANE.turnRate * (88 / Math.max(46, f.speed));
   f.heading = wrapAngle(f.heading + turn * dt);
 
-  // Move through the world.
+  // Move through the world. Fjord gusts spill off the ridges: a slow
+  // crosswind swell plus sharper buffets when flying low near the slopes,
+  // so holding a ring line takes small, constant corrections.
   const ms = f.speed * 0.5144;
   const prevZ = f.z, prevX = f.x;
-  f.x += Math.sin(f.heading) * Math.cos(f.pitch) * ms * dt;
+  const ridgeProximity = Math.max(0, 1 - Math.abs(f.x - (f.rings[Math.min(f.nextRing, 11)]?.x ?? f.x)) / 900);
+  const gust = Math.sin(f.time * 0.37 + f.z * 0.0011) * 2.6
+    + Math.sin(f.time * 1.9 + f.z * 0.004) * 1.1 * ridgeProximity;
+  f.windDrift = gust;
+  f.x += (Math.sin(f.heading) * Math.cos(f.pitch) * ms + gust) * dt;
   f.z += Math.cos(f.heading) * Math.cos(f.pitch) * ms * dt;
   let climb = Math.sin(f.pitch) * ms;
   if (f.stall) climb -= (PLANE.stallSpeed - f.speed) * 0.55;

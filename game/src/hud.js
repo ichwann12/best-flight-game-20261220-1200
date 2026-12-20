@@ -406,6 +406,7 @@ export function drawHelp(ctx, viewW, viewH) {
     'thread it dead-centre for bonus points and keep the combo alive.',
     '',
     'Bank to turn — steep banks bleed height, so add pitch and power.',
+    'Ridge gusts shove the biplane sideways; correct early, correct small.',
     'Below 52 knots the wing stalls: nose down, throttle up, recover.',
     'Fuel burns faster at full throttle. Hull damage ends the night.',
     '',
